@@ -3,6 +3,7 @@ node_modules/
 
 # Root documentation files
 /*.md
+!README.md
 /*.zip
 
 # IDE / System files
