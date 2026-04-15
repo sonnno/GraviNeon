@@ -93,5 +93,12 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         this.body.setVelocity(0, 0);
         this.body.setAllowGravity(false);
         this.tint = 0x555555; // Greyed out
+        
+        if (this.dashTimer) {
+            this.dashTimer.remove();
+            this.dashTimer = null;
+        }
+        this.isDashing = false;
+        this.isShielded = false;
     }
 }
