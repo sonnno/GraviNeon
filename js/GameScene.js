@@ -71,21 +71,18 @@ export default class GameScene extends Phaser.Scene {
     create() {
         this.gameState = 'START'; // 'START', 'PLAYING', 'GAMEOVER'
         this.score = 0;
-        // BUG: combo and lastPlatformX are not reset here, causing drift and state leakage
+        this.combo = 0; // Reset combo on scene restart to prevent state leakage
         
         // Physics Groups
         this.solidPlatforms = this.physics.add.staticGroup();
         this.phantomPlatforms = this.physics.add.staticGroup();
-        this.powerups = this.physics.add.group({ allowGravity: false, immovable: true });
+        this.powerups = this.add.group({ allowGravity: false, immovable: true });
         
         let startPlatform = this.solidPlatforms.create(150, 450, 'platform');
         startPlatform.setDisplaySize(800, 40);
         startPlatform.setTint(CONFIG.COLORS.BLUE);
         startPlatform.refreshBody();
-        this.lastPlatformX = 150 + 400; // Track the rightmost generation coordinate
-        
-        // BUG: persistent combo leakage from previous games (Bug 3)
-        // this.combo is NOT reset here (it lives in constructor)
+        this.lastPlatformX = 150 + 400; // Reset terrain generator position on restart
         
         // Setup global animations
         this.anims.create({
