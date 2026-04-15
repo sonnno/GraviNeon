@@ -236,8 +236,8 @@ export default class GameScene extends Phaser.Scene {
                 this.effectManager.playPhaseRipple(player.x, player.y, 0x00d4ff);
                 this.cameras.main.shake(100, 0.02);
             } else {
-                // BUG: Sideways collision death is disabled, player just stops
-                // this.gameOver();
+                // Sideways collision causes death
+                this.gameOver();
             }
             return;
         }
@@ -281,11 +281,9 @@ export default class GameScene extends Phaser.Scene {
         
         this.generatePlatforms();
         
-        // BUG: Out of Bounds death logic is disabled. Player can fall forever.
-        /*
-        if (this.player.y < -50 || this.player.y > 850) {
+        // Out of Bounds death logic - player dies if falling into abyss or flying too high
+        if (this.player.y < -100 || this.player.y > 900) {
             this.gameOver();
         }
-        */
     }
 }
