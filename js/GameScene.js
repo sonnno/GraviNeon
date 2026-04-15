@@ -71,7 +71,9 @@ export default class GameScene extends Phaser.Scene {
     create() {
         this.gameState = 'START'; // 'START', 'PLAYING', 'GAMEOVER'
         this.score = 0;
-        // BUG: combo and lastPlatformX are not reset here, causing drift and state leakage
+        // FIX: Reset combo and lastPlatformX to prevent state leakage from previous games
+        this.combo = 0;
+        this.lastPlatformX = 0;
         
         // Physics Groups
         this.solidPlatforms = this.physics.add.staticGroup();
