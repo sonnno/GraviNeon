@@ -105,25 +105,14 @@ export default class GameScene extends Phaser.Scene {
         
         // Inputs
         this.spaceBar = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
-        
-        this.lastInputTime = 0;
 
         const triggerAction = () => {
             if (this.gameState === 'START') {
                 this.startGame();
             } else if (this.gameState === 'PLAYING') {
-                // BUG: Double tap (within 250ms) incorrectly freezes gravity logic
-                let now = this.time.now;
-                if (now - this.lastInputTime < 250) {
-                    this.player.body.setAllowGravity(false);
-                } else {
-                    this.player.body.setAllowGravity(true);
-                    this.player.switchPhase();
-                }
-                this.lastInputTime = now;
-                
+                this.player.switchPhase();
                 this.effectManager.playPhaseRipple(this.player.x, this.player.y, this.player.tint);
-                this.combo++; // Basic increment on action
+                this.combo++;
             } else if (this.gameState === 'GAMEOVER') {
                 this.scene.restart();
             }
